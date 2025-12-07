@@ -97,7 +97,7 @@
     </div>
 
     <section id="music" class="music-section">
-        <audio id="audio" src="cancion.mp3" autoplay></audio>
+        <audio id="audio" src="cancion.mp3" autoplay muted></audio>
 
         <div class="player">
             <p>Be More - Stephen Sanchez</p>
@@ -166,10 +166,20 @@
 
         const audio = document.getElementById("audio");
         const playPauseBtn = document.getElementById("playPauseBtn");
+        const corazonBtn = document.getElementById("corazonBtn");
         const playIcon = document.getElementById("playIcon");
         const progress = document.getElementById("progress");
 
         // Play - Pause
+        corazonBtn.addEventListener("click", () => {
+            audio.muted = false;
+            audio.play();
+            if (playIcon) {
+                playIcon.classList.remove("fa-play");
+                playIcon.classList.add("fa-pause");
+            }
+        });
+
         playPauseBtn.addEventListener("click", () => {
             if (audio.paused) {
                 audio.play();
